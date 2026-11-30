@@ -1,0 +1,341 @@
+/**
+ * Import the Nerdfonts icon font.
+ * Ref https://www.nerdfonts.com/cheat-sheet for a cheatsheet of available Nerdfonts icons.
+ */
+@import 'https://www.nerdfonts.com/assets/css/webfont.css';
+
+:root {
+  --text-size: 12.5px;
+  --icon-size: 12px;
+
+  --accent: #0a84ff;
+  --text: rgb(246 246 251 / 95%);
+  --text-dim: rgb(235 235 245 / 70%);
+  --text-faint: rgb(235 235 245 / 45%);
+  --icon: rgb(200 205 225 / 80%);
+  --surface: rgb(255 255 255 / 8%);
+  --surface-hover: rgb(255 255 255 / 14%);
+  --border: rgb(255 255 255 / 12%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  font-size: var(--text-size);
+  color: var(--text);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  position: relative;
+  height: 100%;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(38 40 52 / 100%),
+    rgb(22 24 30 / 100%)
+  );
+  box-shadow:
+    0 10px 34px rgb(0 0 0 / 55%),
+    inset 0 1px 0 rgb(255 255 255 / 10%);
+  overflow: hidden;
+}
+
+/* Hairline de acento en el borde superior. */
+#root::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(10 132 255 / 45%),
+    transparent
+  );
+  pointer-events: none;
+}
+
+div,
+span,
+p {
+  cursor: default;
+  user-select: none;
+}
+
+i {
+  margin-right: 7px;
+  font-size: var(--icon-size);
+  color: var(--icon);
+}
+
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 0 12px;
+}
+
+.left,
+.center,
+.right {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.center {
+  justify-self: center;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.right {
+  justify-self: end;
+}
+
+.network,
+.memory,
+.cpu,
+.battery,
+.weather {
+  margin-right: 20px;
+}
+
+.logo {
+  margin-right: 10px;
+  font-size: 13px;
+}
+
+.monitor-indicator {
+  display: flex;
+  align-items: center;
+  margin-right: 12px;
+}
+
+.workspaces {
+  display: flex;
+  align-items: center;
+}
+
+.workspace {
+  min-width: 24px;
+  height: 22px;
+  margin-right: 4px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: inherit;
+  font-size: var(--text-size);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &.displayed {
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  &.focused,
+  &:hover {
+    background: linear-gradient(180deg, #2f9bff, #0a84ff);
+    color: #fff;
+    box-shadow: 0 2px 12px rgb(10 132 255 / 45%);
+  }
+
+  &:not(.focused) {
+    min-width: 0;
+    height: 16px;
+    padding: 0;
+    font-size: 11px;
+  }
+}
+
+/* App enfocada (centro de la barra) */
+.focused-app {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 3px 12px;
+  border: 1px solid rgb(255 255 255 / 7%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 8%);
+  white-space: nowrap;
+}
+
+.focused-app {
+  margin-left: 12px;
+}
+
+.focused-app-name {
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--text);
+}
+
+.focused-app-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-dim);
+}
+
+.focused-app-empty {
+  color: var(--text-faint);
+}
+
+/* Reproductor multimedia */
+.media {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 360px;
+  margin-right: 8px;
+  overflow: hidden;
+}
+
+.media-btn {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: rgb(236 239 247 / 72%);
+  font-size: var(--icon-size);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.media-btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.media-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.media-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-left: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.media-artist {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-left: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-dim);
+}
+
+/* Volumen (clic: silenciar, rueda: +/- 5%) */
+.audio {
+  display: flex;
+  align-items: center;
+  height: 22px;
+  margin-right: 8px;
+  padding: 0 8px;
+  border-radius: 999px;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.audio:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.audio.muted,
+.audio.muted i {
+  color: var(--text-faint);
+}
+
+.binding-mode,
+.tiling-direction,
+.paused-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  margin-right: 6px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-dim);
+  font-size: var(--text-size);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.binding-mode,
+.paused-button {
+  font-family: inherit;
+}
+
+.tiling-direction {
+  margin-right: 0;
+  font-size: var(--icon-size);
+  color: var(--icon);
+  border-radius: 8px;
+}
+
+.binding-mode:hover,
+.tiling-direction:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.paused-button {
+  border-color: rgb(255 90 90 / 30%);
+  background: rgb(255 90 90 / 18%);
+  color: #ff9b9b;
+  font-weight: 600;
+}
